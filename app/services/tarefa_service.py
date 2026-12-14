@@ -1,5 +1,5 @@
-from app.models.tarefaModel import Tarefa
-from app.schemas.tarefaSchema import TarefaCreate, TarefaUpdate
+from app.models.tarefa_model import Tarefa
+from app.schemas.tarefa_schema import TarefaCreate, TarefaUpdate
 
 tarefas: dict[int, Tarefa] = {}
 proximo_id: int = 1

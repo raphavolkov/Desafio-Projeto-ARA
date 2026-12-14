@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.schemas.tarefaSchema import TarefaCreate, TarefaUpdate
+from app.schemas.tarefa_schema import TarefaCreate, TarefaUpdate
 
 
 def test_criar_tarefa_com_titulo_valido():
