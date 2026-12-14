@@ -93,68 +93,64 @@ O projeto utiliza separação de responsabilidades:
 
 ## Como executar o projeto
 
-### 1. Instalar o Python
+O projeto pode ser executado em Windows ou Linux, desde que os pré-requisitos estejam instalados.
 
-Caso ainda não tenha o Python instalado, acesse o site oficial:
+### Windows
 
-https://www.python.org/downloads/
+#### 1. Instalar os pré-requisitos
 
-Baixe e instale uma versão compatível com o projeto.
+Certifique-se de ter instalado:
 
-No Windows, durante a instalação, habilite a opção **Add Python to PATH**, quando disponível.
+- Python 3.10 ou superior.
+- Git.
 
-Após a instalação, verifique se o Python está disponível:
+Downloads:
 
-```bash
+- Python: https://www.python.org/downloads/
+- Git: https://git-scm.com/downloads
+
+Verifique as instalações no PowerShell:
+
+```powershell
 python --version
+git --version
 ```
 
-Caso o comando `python` não seja reconhecido no Windows, tente:
+Caso o comando `python` não seja reconhecido, tente:
 
-```bash
+```powershell
 py --version
 ```
 
-### 2. Clonar o repositório
+#### 2. Clonar o repositório
 
-```bash
+```powershell
 git clone https://github.com/raphavolkov/Desafio-Projeto-ARA.git
 cd Desafio-Projeto-ARA
 ```
 
-### 3. Criar o ambiente virtual
+#### 3. Criar o ambiente virtual
 
-Execute:
-
-```bash
+```powershell
 python -m venv venv
 ```
 
-No Windows, caso o comando `python` não seja reconhecido, utilize:
+Caso o comando `python` não seja reconhecido:
 
-```bash
+```powershell
 py -m venv venv
 ```
 
-### 4. Ativar o ambiente virtual
+#### 4. Ativar o ambiente virtual
 
-Escolha o comando correspondente ao terminal utilizado.
-
-**Windows PowerShell:**
-
-Primeiro, execute o comando para liberar a execução de scripts:
+No Windows PowerShell:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-```
-
-Em seguida, ative o ambiente virtual:
-
-```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows CMD (Prompt de Comando):**
+No Windows CMD:
 
 ```cmd
 venv\Scripts\activate.bat
@@ -162,23 +158,87 @@ venv\Scripts\activate.bat
 
 Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
 
-### 5. Instalar as dependências
+#### 5. Instalar as dependências
 
-Com o ambiente virtual ativado, execute:
+Com o ambiente virtual ativado:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+#### 6. Executar a aplicação
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+A API estará disponível em:
+
+http://127.0.0.1:8000
+
+A documentação interativa (Swagger) estará disponível em:
+
+http://127.0.0.1:8000/docs
+
+---
+
+### Linux (Ubuntu/Debian)
+
+#### 1. Atualizar os pacotes do sistema
+
+Abra o terminal e execute:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+```
+
+#### 2. Instalar os pré-requisitos
+
+Instale Python, pip, suporte a ambientes virtuais e Git:
+
+```bash
+sudo apt install python3 python3-venv python3-pip git -y
+```
+
+Verifique as instalações:
+
+```bash
+python3 --version
+pip3 --version
+git --version
+```
+
+#### 3. Clonar o repositório
+
+```bash
+git clone https://github.com/raphavolkov/Desafio-Projeto-ARA.git
+cd Desafio-Projeto-ARA
+```
+
+#### 4. Criar o ambiente virtual
+
+```bash
+python3 -m venv venv
+```
+
+#### 5. Ativar o ambiente virtual
+
+```bash
+source venv/bin/activate
+```
+
+Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
+
+#### 6. Instalar as dependências
+
+Com o ambiente virtual ativado:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-**Alternativa:** caso o comando `python` não seja reconhecido pelo sistema, utilize `py`:
-
-```bash
-py -m pip install -r requirements.txt
-```
-
-Aguarde a instalação de todas as dependências listadas no arquivo `requirements.txt`.
-
-### 6. Executar a aplicação
+#### 7. Executar a aplicação
 
 ```bash
 python -m uvicorn app.main:app --reload
@@ -186,11 +246,29 @@ python -m uvicorn app.main:app --reload
 
 A API estará disponível em:
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
 
-A documentação interativa (Swagger) fica em :
+A documentação interativa (Swagger) estará disponível em:
 
-`http://127.0.0.1:8000/docs`.
+http://127.0.0.1:8000/docs
+
+---
+
+### Executar os testes
+
+Com o ambiente virtual ativado, em qualquer um dos sistemas operacionais:
+
+Para executar todos os testes:
+
+```bash
+python -m pytest
+```
+
+Para executar os testes com relatório de cobertura:
+
+```bash
+python -m pytest --cov=app --cov-report=term-missing
+```
 
 ## Testes e cobertura
 
