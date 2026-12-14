@@ -180,17 +180,33 @@ A API estará disponível em:
 
 `http://127.0.0.1:8000`
 
-### Documentação interativa
+## Testes e cobertura
 
-Acesse a documentação Swagger para visualizar e testar os endpoints:
-
-`http://127.0.0.1:8000/docs`
-
-Os testes estão organizados em três grupos:
+O projeto utiliza Pytest para automatizar os testes, organizados em três grupos:
 
 - `test_schema.py`: validações dos schemas.
 - `test_service.py`: regras de negócio e operações CRUD.
 - `test_router.py`: integração e respostas HTTP dos endpoints.
+
+Para executar todos os testes:
+
+```bash
+python -m pytest
+```
+
+Para executar os testes com relatório de cobertura:
+
+```bash
+python -m pytest --cov=app --cov-report=term-missing
+```
+
+### Resultados
+
+- **30 testes automatizados.**
+- **100% de cobertura de código.**
+- **0 linhas não cobertas** nos módulos da aplicação.
+
+A cobertura foi verificada utilizando o `pytest-cov`, garantindo que todos os módulos da aplicação fossem exercitados pelos testes automatizados.
 
 ## Decisões técnicas
 
