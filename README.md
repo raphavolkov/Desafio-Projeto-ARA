@@ -45,6 +45,14 @@ Cada tarefa possui a seguinte estrutura:
 - Atualizações com corpo vazio ou valores nulos são rejeitadas.
 - Identificadores inexistentes retornam erro 404.
 
+Exemplo de resposta para uma tarefa inexistente (404):
+
+```json
+{
+  "detail": "Tarefa não encontrada."
+}
+```
+
 ## Estrutura do projeto
 
 ```text
@@ -180,6 +188,10 @@ A API estará disponível em:
 
 `http://127.0.0.1:8000`
 
+A documentação interativa (Swagger) fica em :
+
+`http://127.0.0.1:8000/docs`.
+
 ## Testes e cobertura
 
 O projeto utiliza Pytest para automatizar os testes, organizados em três grupos:
@@ -202,7 +214,7 @@ python -m pytest --cov=app --cov-report=term-missing
 
 ### Resultados
 
-- **30 testes automatizados.**
+- **31 testes automatizados.**
 - **100% de cobertura de código.**
 - **0 linhas não cobertas** nos módulos da aplicação.
 
