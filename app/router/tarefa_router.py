@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 
-from app.schemas.tarefaSchema import TarefaCreate, TarefaResponse, TarefaUpdate
+from app.schemas.tarefa_schema import TarefaCreate, TarefaResponse, TarefaUpdate
 from app.services import tarefa_service
 
 router = APIRouter(prefix="/tarefas", tags=["Tarefas"])
