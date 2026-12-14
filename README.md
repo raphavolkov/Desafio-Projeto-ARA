@@ -138,11 +138,21 @@ Escolha o comando correspondente ao terminal utilizado.
 .\venv\Scripts\Activate.ps1
 ```
 
-**Windows CMD:**
+Caso a execução de scripts esteja bloqueada, execute primeiro:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+Depois, execute novamente o comando de ativação.
+
+**Windows CMD (Prompt de Comando):**
 
 ```cmd
 venv\Scripts\activate.bat
 ```
+
+Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
 
 Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
 
