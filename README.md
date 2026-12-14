@@ -85,52 +85,79 @@ O projeto utiliza separação de responsabilidades:
 
 ## Como executar o projeto
 
-### 1. Clonar o repositório
+### 1. Instalar o Python
+
+Caso ainda não tenha o Python instalado, acesse o site oficial:
+
+https://www.python.org/downloads/
+
+Baixe e instale uma versão compatível com o projeto.
+
+No Windows, durante a instalação, habilite a opção **Add Python to PATH**, quando disponível.
+
+Após a instalação, verifique se o Python está disponível:
+
+```bash
+python --version
+```
+
+Caso o comando `python` não seja reconhecido no Windows, tente:
+
+```bash
+py --version
+```
+
+### 2. Clonar o repositório
 
 ```bash
 git clone https://github.com/raphavolkov/Desafio-Projeto-ARA.git
 cd Desafio-Projeto-ARA
 ```
 
-### 2. Criar o ambiente virtual
+### 3. Criar o ambiente virtual
 
-Execute o comando:
+Execute:
 
 ```bash
 python -m venv venv
 ```
 
-**Caso ocorra o erro no Windows:**
-
-```text
-Python was not found; run without arguments to install from the Microsoft Store...
-```
-
-Isso significa que o comando `python` não está sendo reconhecido pelo sistema.
-
-Nesse caso, utilize o launcher `py`:
+No Windows, caso o comando `python` não seja reconhecido, utilize:
 
 ```bash
 py -m venv venv
 ```
-### 3. Ativar o ambiente virtual
 
-Windows PowerShell:
+### 4. Ativar o ambiente virtual
+
+Escolha o comando correspondente ao terminal utilizado.
+
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Instalar as dependências
+**Windows CMD:**
 
-```bash
-pip install -r requirements.txt
+```cmd
+venv\Scripts\activate.bat
 ```
 
-### 5. Executar a aplicação
+Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
+
+### 5. Instalar as dependências
+
+Com o ambiente virtual ativado, execute:
 
 ```bash
-uvicorn app.main:app --reload
+python -m pip install -r requirements.txt
+```
+
+### 6. Executar a aplicação
+
+```bash
+python -m uvicorn app.main:app --reload
 ```
 
 A API estará disponível em:
@@ -142,25 +169,6 @@ A API estará disponível em:
 Acesse a documentação Swagger para visualizar e testar os endpoints:
 
 `http://127.0.0.1:8000/docs`
-
-## Executando os testes
-
-Para executar toda a suíte de testes:
-
-```bash
-pytest -v
-```
-
-Para executar os testes com relatório de cobertura:
-
-```bash
-pytest --cov=app --cov-report=term-missing -v
-```
-
-### Cobertura atual
-
-- 30 testes automatizados.
-- 100% de cobertura de código.
 
 Os testes estão organizados em três grupos:
 
