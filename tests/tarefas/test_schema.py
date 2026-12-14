@@ -28,7 +28,7 @@ def test_rejeitar_titulo_com_apenas_espacos():
 
 def test_rejeitar_campos_extras():
     with pytest.raises(ValidationError):
-        TarefaCreate(titulo="Estudar Python", concluida=True)
+        TarefaCreate.model_validate({"titulo": "Estudar Python", "concluida": True})
 
 
 def test_atualizar_somente_titulo():

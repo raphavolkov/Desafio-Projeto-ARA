@@ -1,0 +1,4 @@
+[tool.pyright]
+typeCheckingMode = "strict"
+reportUnknownVariableType = "none"
+reportUnknownMemberType = "none"

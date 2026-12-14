@@ -10,3 +10,8 @@ app = FastAPI(
 registrar_handlers(app)
 
 app.include_router(tarefa_router.router)
+
+
+@app.get("/", tags=["Home"])
+def home():
+    return {"message": "Server on"}
