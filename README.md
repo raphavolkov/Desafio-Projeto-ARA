@@ -154,8 +154,6 @@ venv\Scripts\activate.bat
 
 Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
 
-Após a ativação, o terminal deverá apresentar `(venv)` antes do caminho atual.
-
 ### 5. Instalar as dependências
 
 Com o ambiente virtual ativado, execute:
