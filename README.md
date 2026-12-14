@@ -154,6 +154,14 @@ Com o ambiente virtual ativado, execute:
 python -m pip install -r requirements.txt
 ```
 
+**Alternativa:** caso o comando `python` não seja reconhecido pelo sistema, utilize `py`:
+
+```bash
+py -m pip install -r requirements.txt
+```
+
+Aguarde a instalação de todas as dependências listadas no arquivo `requirements.txt`.
+
 ### 6. Executar a aplicação
 
 ```bash
