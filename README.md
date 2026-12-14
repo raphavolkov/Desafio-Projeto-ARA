@@ -71,13 +71,16 @@ app/
 
 tests/
 ├── conftest.py
+└── test_main.py
 └── tarefas/
     ├── test_router.py
     ├── test_schema.py
     └── test_service.py
+      
 
 requirements.txt
 .gitignore
+pyproject.toml
 ```
 
 ### Organização da arquitetura
