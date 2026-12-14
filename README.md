@@ -134,17 +134,17 @@ Escolha o comando correspondente ao terminal utilizado.
 
 **Windows PowerShell:**
 
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Caso a execução de scripts esteja bloqueada, execute primeiro:
+Primeiro, execute o comando para liberar a execução de scripts:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
-Depois, execute novamente o comando de ativação.
+Em seguida, ative o ambiente virtual:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
 **Windows CMD (Prompt de Comando):**
 
