@@ -333,6 +333,8 @@ Possíveis evoluções:
 
 **Observação:** como os dados são armazenados em memória, todas as tarefas são perdidas quando a aplicação é reiniciada. O armazenamento atual também não oferece garantias de consistência entre múltiplos processos ou instâncias.
 
+Resultado do desafio: Aprovado 15/12/26
+
 ---
 
 Desenvolvido como parte do desafio técnico Projeto ARA.
